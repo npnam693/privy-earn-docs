@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privy Earn — Product Overview (Non-Technical)</title>
+    <style>
+      :root {
+        --bg: #fafbfc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #1a202c;
+        --muted: #64748b;
+        --accent: #4f46e5;
+        --accent-light: #eef2ff;
+        --green: #059669;
+        --green-light: #ecfdf5;
+        --amber: #d97706;
+        --amber-light: #fffbeb;
+        --radius: 12px;
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        font-size: 17px;
+      }
+
+      .page {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 2px solid var(--border);
+      }
+
+      header h1 {
+        font-size: 1.85rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: var(--text);
+      }
+
+      header .subtitle {
+        font-size: 1.05rem;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      header .audience {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.35rem 0.9rem;
+        background: var(--accent-light);
+        color: var(--accent);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      section {
+        margin-bottom: 2.5rem;
+      }
+
+      h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin: 0 0 1rem;
+        color: var(--text);
+      }
+
+      h3 {
+        font-size: 1.05rem;
+        font-weight: 650;
+        margin: 1.5rem 0 0.6rem;
+      }
+
+      p {
+        margin: 0 0 1rem;
+        color: #334155;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.35rem 1.5rem;
+        margin: 1rem 0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+
+      .card.highlight {
+        border-color: var(--accent);
+        background: var(--accent-light);
+      }
+
+      .card.money {
+        border-color: var(--green);
+        background: var(--green-light);
+      }
+
+      .card.warn {
+        border-color: var(--amber);
+        background: var(--amber-light);
+      }
+
+      .card strong.title {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+        color: var(--text);
+      }
+
+      .flow {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin: 1.25rem 0;
+      }
+
+      .flow-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem 0;
+        position: relative;
+      }
+
+      .flow-step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 1.15rem;
+        top: 2.75rem;
+        bottom: -0.5rem;
+        width: 2px;
+        background: var(--border);
+      }
+
+      .flow-num {
+        flex-shrink: 0;
+        width: 2.3rem;
+        height: 2.3rem;
+        border-radius: 50%;
+        background: var(--accent);
+        color: white;
+        font-weight: 700;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .flow-body h4 {
+        margin: 0 0 0.25rem;
+        font-size: 1rem;
+        font-weight: 650;
+      }
+
+      .flow-body p {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+
+      @media (max-width: 600px) {
+        .compare {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .compare-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.15rem;
+      }
+
+      .compare-box h4 {
+        margin: 0 0 0.5rem;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      .compare-box ul {
+        margin: 0;
+        padding-left: 1.1rem;
+        font-size: 0.95rem;
+        color: #334155;
+      }
+
+      .compare-box li {
+        margin-bottom: 0.3rem;
+      }
+
+      .stack {
+        font-family: inherit;
+        text-align: center;
+        padding: 1.5rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin: 1rem 0;
+      }
+
+      .stack-layer {
+        padding: 0.85rem 1rem;
+        margin: 0.35rem auto;
+        max-width: 420px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+
+      .stack-layer.user {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+
+      .stack-layer.app {
+        background: #ede9fe;
+        color: #5b21b6;
+      }
+
+      .stack-layer.morpho {
+        background: #d1fae5;
+        color: #065f46;
+      }
+
+      .stack-arrow {
+        color: var(--muted);
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+        margin: 1rem 0;
+        background: var(--surface);
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+
+      th,
+      td {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+
+      th {
+        background: #f8fafc;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      ul.simple {
+        padding-left: 1.25rem;
+        color: #334155;
+      }
+
+      ul.simple li {
+        margin-bottom: 0.4rem;
+      }
+
+      .faq dt {
+        font-weight: 650;
+        margin-top: 1rem;
+        color: var(--text);
+      }
+
+      .faq dd {
+        margin: 0.25rem 0 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .footer {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .toc {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .toc ol {
+        margin: 0.5rem 0 0;
+        padding-left: 1.25rem;
+        color: #334155;
+      }
+
+      .toc li {
+        margin-bottom: 0.3rem;
+      }
+
+      .toc a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .toc a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>How Privy Earn Works</h1>
+        <p class="subtitle">A simple guide for product & business stakeholders</p>
+        <span class="audience">For Product Owners · No technical background needed</span>
+      </header>
+
+      <nav class="toc">
+        <strong>In this document</strong>
+        <ol>
+          <li><a href="#what">What is Earn?</a></li>
+          <li><a href="#analogy">Everyday analogy</a></li>
+          <li><a href="#user-journey">User journey</a></li>
+          <li><a href="#money-goes">Where does the money go?</a></li>
+          <li><a href="#yield">How does yield work?</a></li>
+          <li><a href="#revenue">How does our app make money?</a></li>
+          <li><a href="#custody">Who holds the money?</a></li>
+          <li><a href="#withdraw">Can users get money back?</a></li>
+          <li><a href="#risks">Risks users should know</a></li>
+          <li><a href="#po-decisions">Decisions for the PO</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+
+      <section id="what">
+        <h2>1. What is Earn?</h2>
+        <p>
+          <strong>Earn</strong> lets users put their stablecoins (e.g. USDC) to work and receive
+          <strong>interest over time</strong> — similar to a savings account, but powered by DeFi
+          lending (Morpho protocol on Base chain).
+        </p>
+
+        <div class="card highlight">
+          <strong class="title">In one sentence</strong>
+          Users tap “Deposit” → their USDC earns yield → they can withdraw anytime (USDC + interest).
+        </div>
+
+        <p><strong>What Privy provides for us:</strong></p>
+        <ul class="simple">
+          <li>Simple API to deposit, withdraw, and show balance</li>
+          <li>Handles the complex blockchain steps for us</li>
+          <li>Lets us take a <strong>share of the yield</strong> as app revenue</li>
+          <li>Tracks user positions and sends notifications when actions complete</li>
+        </ul>
+
+        <p><strong>What we build:</strong> the screens (deposit button, balance, withdraw) and connect to Privy from our backend.</p>
+      </section>
+
+      <section id="analogy">
+        <h2>2. Everyday analogy</h2>
+
+        <div class="compare">
+          <div class="compare-box">
+            <h4>Traditional bank savings</h4>
+            <ul>
+              <li>You deposit cash</li>
+              <li>Bank lends it to others</li>
+              <li>Bank pays you interest</li>
+              <li>You withdraw when you want</li>
+            </ul>
+          </div>
+          <div class="compare-box">
+            <h4>Privy Earn (simplified)</h4>
+            <ul>
+              <li>User deposits USDC from their wallet</li>
+              <li>Funds go into a lending pool (Morpho)</li>
+              <li>User earns interest over time</li>
+              <li>User withdraws USDC + interest</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card warn">
+          <strong class="title">Important difference from a bank</strong>
+          This is <strong>not</strong> FDIC-insured. Yield comes from crypto lending markets. Rates
+          change. There is real risk, including possible loss of funds. We must explain this clearly
+          in the product.
+        </div>
+      </section>
+
+      <section id="user-journey">
+        <h2>3. User journey</h2>
+
+        <div class="flow">
+          <div class="flow-step">
+            <span class="flow-num">1</span>
+            <div class="flow-body">
+              <h4>User has USDC in their wallet</h4>
+              <p>After login, they already have a crypto wallet (via Privy) with USDC balance.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">2</span>
+            <div class="flow-body">
+              <h4>User taps “Earn” or “Deposit”</h4>
+              <p>They choose how much USDC to put into earn (e.g. 1,000 USDC).</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">3</span>
+            <div class="flow-body">
+              <h4>User confirms</h4>
+              <p>They explicitly agree to move funds into the yield vault. This is a user-directed action.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">4</span>
+            <div class="flow-body">
+              <h4>Money starts earning</h4>
+              <p>Balance grows over time. User sees “Earn balance” increase in the app.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">5</span>
+            <div class="flow-body">
+              <h4>User withdraws when ready</h4>
+              <p>They get back their USDC plus earned interest (minus any fees we configure).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="money-goes">
+        <h2>4. Where does the money go?</h2>
+        <p>When a user deposits, their USDC does <strong>not</strong> sit in our company bank account. It follows this path:</p>
+
+        <div class="stack">
+          <div class="stack-layer user">👤 User’s wallet — sends USDC</div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-layer app">📦 Our app’s earn wrapper — records user’s share</div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-layer morpho">🌱 Morpho lending vault — USDC lent to borrowers</div>
+        </div>
+
+        <div class="card">
+          <strong class="title">What the user “holds” after deposit</strong>
+          The user no longer sees that amount as plain USDC in their wallet. Instead, they hold a
+          <strong>receipt</strong> (a digital token) that represents their share of the earn pool.
+          That receipt grows in value as interest accrues.
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Simple answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Does PayMoji hold the USDC?</td>
+              <td>No. It stays on the blockchain in lending protocols.</td>
+            </tr>
+            <tr>
+              <td>Does Privy hold the USDC?</td>
+              <td>No. Privy orchestrates transactions; funds are non-custodial.</td>
+            </tr>
+            <tr>
+              <td>Who controls withdrawal?</td>
+              <td>The user, via their wallet. They must initiate withdraw.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="yield">
+        <h2>5. How does yield work?</h2>
+
+        <p><strong>Where interest comes from:</strong> Borrowers on Morpho pay interest to borrow USDC. That interest flows back to depositors.</p>
+
+        <div class="card money">
+          <strong class="title">How users see growth</strong>
+          Users don’t receive daily “interest payments” in their wallet. Their <strong>earn balance
+          number goes up</strong> over time — like a savings account balance that automatically
+          includes accrued interest.
+        </div>
+
+        <h3>Example</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Deposit</th>
+              <th>Earn balance (approx.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Day 0</td>
+              <td>1,000 USDC</td>
+              <td>1,000 USDC</td>
+            </tr>
+            <tr>
+              <td>After 6 months (~5% APY)</td>
+              <td>—</td>
+              <td>~1,025 USDC</td>
+            </tr>
+            <tr>
+              <td>User withdraws</td>
+              <td>—</td>
+              <td>Receives ~1,025 USDC back to wallet</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p><strong>APY is not fixed.</strong> It goes up and down based on market demand. Show it as an estimate, not a guarantee.</p>
+      </section>
+
+      <section id="revenue">
+        <h2>6. How does our app make money?</h2>
+        <p>
+          When we set up Earn in the Privy Dashboard, we configure a <strong>fee on the yield</strong>
+          (not on the user’s principal). Privy supports up to <strong>50% of the interest earned</strong>.
+        </p>
+
+        <h3>Example with 10% fee on yield</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>User deposits</td>
+              <td>1,000 USDC</td>
+            </tr>
+            <tr>
+              <td>Interest earned after 1 year (5% APY)</td>
+              <td>50 USDC</td>
+            </tr>
+            <tr>
+              <td>User keeps</td>
+              <td>45 USDC (90% of interest)</td>
+            </tr>
+            <tr>
+              <td>App keeps</td>
+              <td>5 USDC (10% of interest)</td>
+            </tr>
+            <tr>
+              <td>User withdraws total</td>
+              <td>1,045 USDC</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="card highlight">
+          <strong class="title">Key point for product copy</strong>
+          We earn from <strong>yield share</strong>, not by taking the user’s deposit. The user’s
+          1,000 USDC principal is returned on withdraw (plus their share of interest).
+        </div>
+      </section>
+
+      <section id="custody">
+        <h2>7. Who holds the money?</h2>
+
+        <div class="compare">
+          <div class="compare-box">
+            <h4>✅ What we can say</h4>
+            <ul>
+              <li>User keeps control via their wallet</li>
+              <li>User must approve each deposit</li>
+              <li>User can withdraw (subject to liquidity)</li>
+              <li>Funds are on public blockchain</li>
+            </ul>
+          </div>
+          <div class="compare-box">
+            <h4>❌ What we should NOT say</h4>
+            <ul>
+              <li>“Guaranteed returns”</li>
+              <li>“Same as a bank account”</li>
+              <li>“We hold your money”</li>
+              <li>“Risk-free savings”</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="withdraw">
+        <h2>8. Can users get money back?</h2>
+        <p><strong>Yes.</strong> Users can withdraw at any time. They receive USDC back to their wallet, including earned interest.</p>
+
+        <div class="card warn">
+          <strong class="title">One caveat: liquidity</strong>
+          If many users withdraw at once, or lending markets are fully utilized, a large withdrawal
+          might take longer or only partially fill. For typical amounts this is rarely an issue.
+          We should show available liquidity for large withdrawals if we support high balances.
+        </div>
+
+        <p><strong>Withdraw flow for the user:</strong></p>
+        <ul class="simple">
+          <li>Tap “Withdraw”</li>
+          <li>Choose amount (or “Withdraw all”)</li>
+          <li>Confirm</li>
+          <li>USDC appears back in wallet balance (may take a minute for blockchain confirmation)</li>
+        </ul>
+      </section>
+
+      <section id="risks">
+        <h2>9. Risks users should know</h2>
+        <p>Product and legal copy should cover these clearly:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Risk</th>
+              <th>Plain-language explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Variable returns</td>
+              <td>APY changes; past performance doesn’t predict future returns.</td>
+            </tr>
+            <tr>
+              <td>Smart contract risk</td>
+              <td>Software bugs in lending protocols could cause losses.</td>
+            </tr>
+            <tr>
+              <td>Market / borrower risk</td>
+              <td>If borrowers default, vault could lose value (mitigated by protocol design).</td>
+            </tr>
+            <tr>
+              <td>Liquidity risk</td>
+              <td>Very large withdrawals might not be instant.</td>
+            </tr>
+            <tr>
+              <td>Not insured</td>
+              <td>No government deposit insurance like traditional banks.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="card warn">
+          <strong class="title">Privy’s position</strong>
+          Privy provides the wallet and API. The yield comes from third-party DeFi vaults (Morpho).
+          Privy does not guarantee earnings. We are responsible for clear user communication.
+        </div>
+      </section>
+
+      <section id="po-decisions">
+        <h2>10. Decisions for the Product Owner</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Decision</th>
+              <th>Options / notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Which vault?</td>
+              <td>Today: Gauntlet USDC Prime or Steakhouse Prime Instant (USDC on Base). Different risk/liquidity profiles — review with team.</td>
+            </tr>
+            <tr>
+              <td>App fee %</td>
+              <td>Up to 50% of yield. Balance revenue vs. user attractiveness.</td>
+            </tr>
+            <tr>
+              <td>Minimum deposit</td>
+              <td>Product choice (e.g. 10 USDC, 100 USDC).</td>
+            </tr>
+            <tr>
+              <td>Who can earn?</td>
+              <td>All users vs. verified users only.</td>
+            </tr>
+            <tr>
+              <td>UX copy & disclaimers</td>
+              <td>Legal review recommended before launch.</td>
+            </tr>
+            <tr>
+              <td>Gas fees</td>
+              <td>We can sponsor gas so users don’t pay network fees (config in Privy).</td>
+            </tr>
+            <tr>
+              <td>Notifications</td>
+              <td>Email/push when deposit or withdraw completes?</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>What we need before launch (business view)</h3>
+        <ul class="simple">
+          <li>Privy Earn enabled in Dashboard (one-time setup)</li>
+          <li>Fee % and vault chosen</li>
+          <li>UI screens: Earn home, Deposit, Withdraw, Balance, History</li>
+          <li>Risk disclaimer approved</li>
+          <li>Support playbook: “Where is my money?”, “Why is APY different?”, “Withdraw pending”</li>
+        </ul>
+      </section>
+
+      <section id="faq">
+        <h2>11. FAQ</h2>
+        <dl class="faq">
+          <dt>Is this live today in PayMoji?</dt>
+          <dd>Not yet — this is a feature we can add. Requires backend integration and UI work.</dd>
+
+          <dt>Do users need to understand crypto?</dt>
+          <dd>No, if we design it well. They see “Deposit USDC”, “Earn balance”, “Withdraw” — like a savings feature.</dd>
+
+          <dt>Can users lose their deposit?</dt>
+          <dd>In extreme scenarios (protocol failure, bad debt), yes. We must disclose DeFi risk. Principal loss is not typical but possible.</dd>
+
+          <dt>How long does deposit/withdraw take?</dt>
+          <dd>Usually under a minute on Base chain, plus our app processing. Show a “Pending” state while confirming.</dd>
+
+          <dt>What chain and token?</dt>
+          <dd>Currently USDC on Base (low fees, fast). Other chains available via Privy on request.</dd>
+
+          <dt>Who do we contact for more vaults or chains?</dt>
+          <dd>Privy sales (sales@privy.io) for Aave, Kamino, other chains, or RWAs.</dd>
+
+          <dt>Technical setup doc?</dt>
+          <dd>See <code>earn-setup.html</code> in the same folder for engineering details.</dd>
+        </dl>
+      </section>
+
+      <footer class="footer">
+        Privy Earn — Product Overview · PayMoji · July 2026<br />
+        For technical implementation see <strong>earn-setup.html</strong>
+      </footer>
+    </div>
+  </body>
+</html>

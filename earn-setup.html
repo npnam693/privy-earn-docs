@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privy Earn — Setup & Integration Guide</title>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --surface: #171b24;
+        --surface-2: #1e2430;
+        --border: #2a3140;
+        --text: #e8ecf4;
+        --muted: #9aa5b8;
+        --accent: #6c8cff;
+        --accent-dim: #4a62b8;
+        --green: #3ecf8e;
+        --amber: #f0b429;
+        --red: #f07178;
+        --purple: #c792ea;
+        --radius: 10px;
+        --font: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --mono: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        font-size: 15px;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        min-height: 100vh;
+      }
+
+      nav {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        padding: 1.5rem 1rem 2rem;
+        border-right: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      nav h2 {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 1.25rem 0 0.5rem;
+      }
+
+      nav h2:first-child {
+        margin-top: 0;
+      }
+
+      nav a {
+        display: block;
+        padding: 0.35rem 0.6rem;
+        border-radius: 6px;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      nav a:hover {
+        background: var(--surface-2);
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      main {
+        max-width: 920px;
+        padding: 2.5rem 3rem 4rem;
+      }
+
+      header.hero {
+        margin-bottom: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      header.hero h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        letter-spacing: -0.02em;
+      }
+
+      header.hero p {
+        color: var(--muted);
+        margin: 0;
+        font-size: 1.05rem;
+        max-width: 640px;
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+
+      .badge.accent {
+        color: var(--accent);
+        border-color: var(--accent-dim);
+      }
+
+      section {
+        margin-bottom: 3rem;
+      }
+
+      h2 {
+        font-size: 1.45rem;
+        font-weight: 650;
+        margin: 0 0 1rem;
+        letter-spacing: -0.01em;
+        padding-top: 0.5rem;
+      }
+
+      h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin: 1.75rem 0 0.75rem;
+        color: var(--text);
+      }
+
+      p,
+      li {
+        color: #c8d0de;
+      }
+
+      ul,
+      ol {
+        padding-left: 1.25rem;
+      }
+
+      li {
+        margin-bottom: 0.35rem;
+      }
+
+      .callout {
+        border-left: 3px solid var(--accent);
+        background: var(--surface);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        padding: 1rem 1.15rem;
+        margin: 1.25rem 0;
+      }
+
+      .callout.warn {
+        border-left-color: var(--amber);
+      }
+
+      .callout.danger {
+        border-left-color: var(--red);
+      }
+
+      .callout.success {
+        border-left-color: var(--green);
+      }
+
+      .callout strong {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--text);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+        margin: 1rem 0;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.65rem 0.85rem;
+        border: 1px solid var(--border);
+      }
+
+      th {
+        background: var(--surface-2);
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      td code {
+        font-size: 0.8rem;
+      }
+
+      pre {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem 1.15rem;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        line-height: 1.55;
+        margin: 1rem 0;
+      }
+
+      code {
+        font-family: var(--mono);
+        font-size: 0.85em;
+        background: var(--surface-2);
+        padding: 0.15em 0.4em;
+        border-radius: 4px;
+        color: var(--purple);
+      }
+
+      pre code {
+        background: none;
+        padding: 0;
+        color: var(--text);
+      }
+
+      .diagram {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        line-height: 1.5;
+        overflow-x: auto;
+        white-space: pre;
+        color: var(--muted);
+        margin: 1rem 0;
+      }
+
+      .steps {
+        counter-reset: step;
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+      }
+
+      .steps li {
+        counter-increment: step;
+        position: relative;
+        padding: 0 0 1.5rem 2.75rem;
+        border-left: 2px solid var(--border);
+        margin-left: 0.85rem;
+      }
+
+      .steps li:last-child {
+        border-left-color: transparent;
+        padding-bottom: 0;
+      }
+
+      .steps li::before {
+        content: counter(step);
+        position: absolute;
+        left: -0.85rem;
+        top: 0;
+        width: 1.7rem;
+        height: 1.7rem;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .checklist {
+        list-style: none;
+        padding: 0;
+      }
+
+      .checklist li {
+        padding: 0.5rem 0 0.5rem 1.75rem;
+        position: relative;
+      }
+
+      .checklist li::before {
+        content: "☐";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+      }
+
+      .footer {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        nav {
+          position: static;
+          height: auto;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+
+        main {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <nav>
+        <h2>Guide</h2>
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#prerequisites">Prerequisites</a>
+        <a href="#dashboard-setup">Dashboard setup</a>
+        <a href="#security">Security</a>
+        <a href="#api">API integration</a>
+        <a href="#flows">Deposit & withdraw</a>
+        <a href="#positions">Track positions</a>
+        <a href="#webhooks">Webhooks</a>
+        <a href="#policies">Policies</a>
+        <a href="#checklist">Production checklist</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#references">References</a>
+      </nav>
+
+      <main>
+        <header class="hero">
+          <h1>Privy Earn — Setup Guide</h1>
+          <p>
+            Step-by-step reference for configuring Privy Earn: fee wrapper deployment, vault
+            configuration, server-side API integration, and production hardening.
+          </p>
+          <div class="badge-row">
+            <span class="badge accent">ERC-4626</span>
+            <span class="badge">Morpho Vault V2</span>
+            <span class="badge">Base USDC</span>
+            <span class="badge">Server-side API</span>
+            <span class="badge">PayMoji / privy-docs</span>
+          </div>
+        </header>
+
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>
+            <strong>Privy Earn</strong> lets your app deposit user wallet balances into
+            yield-generating <strong>ERC-4626 vaults</strong> (primarily Morpho on Base) via a
+            managed Wallet Actions API. Privy handles approvals, onchain execution, position
+            tracking, and optional gas sponsorship.
+          </p>
+
+          <h3>What you get</h3>
+          <ul>
+            <li>Deposit / withdraw with one API call per operation</li>
+            <li>Real-time position queries (<code>assets_in_vault</code>, accrued yield)</li>
+            <li>Revenue sharing via a <strong>fee wrapper</strong> (up to 50% of yield)</li>
+            <li>Webhooks for deposit, withdraw, and incentive claim lifecycle</li>
+            <li>Policy controls (<code>earn_deposit</code>, <code>earn_withdraw</code>)</li>
+          </ul>
+
+          <h3>Supported vaults (Dashboard today)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Vault</th>
+                <th>Asset</th>
+                <th>Chain</th>
+                <th>Provider</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gauntlet USDC Prime</td>
+                <td>USDC</td>
+                <td>Base</td>
+                <td>Morpho</td>
+              </tr>
+              <tr>
+                <td>Steakhouse Prime Instant</td>
+                <td>USDC</td>
+                <td>Base</td>
+                <td>Morpho</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Morpho, Aave, and Kamino vaults on other chains are available on request —
+            contact <a href="mailto:sales@privy.io">sales@privy.io</a>.
+          </p>
+
+          <div class="callout danger">
+            <strong>Disclaimer</strong>
+            Yield comes from third-party DeFi protocols. It is not guaranteed. Users can lose
+            funds. Your UI must disclose that yield is generated independently from the wallet
+            provider.
+          </div>
+        </section>
+
+        <section id="architecture">
+          <h2>Architecture — Fee wrapper & share layers</h2>
+          <p>
+            Privy Earn uses a <strong>nested ERC-4626</strong> structure. Users never hold Morpho
+            vault shares directly.
+          </p>
+
+          <div class="diagram">
+User wallet (0xYOU)
+  └── holds: Fee wrapper share tokens (outer ERC-20)
+
+Fee wrapper contract (vault_address from API)
+  └── holds: Morpho vault share tokens (inner ERC-4626)
+
+Morpho vault (e.g. Gauntlet USDC Prime)
+  └── holds: USDC allocated to Morpho Blue lending markets
+
+Admin wallet (0xAPP, from Dashboard)
+  └── holds: Fee wrapper share tokens (app fee portion of yield)
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Contract / address</th>
+                <th>What it holds</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>User</td>
+                <td><code>0xYOU</code> (embedded wallet)</td>
+                <td>Fee wrapper shares</td>
+              </tr>
+              <tr>
+                <td>Fee wrapper</td>
+                <td><code>vault_address</code></td>
+                <td>Morpho vault shares + routes USDC</td>
+              </tr>
+              <tr>
+                <td>Morpho vault</td>
+                <td>Child vault (Gauntlet / Steakhouse)</td>
+                <td>USDC in lending markets</td>
+              </tr>
+              <tr>
+                <td>Admin</td>
+                <td>Admin wallet from Dashboard</td>
+                <td>Fee wrapper shares (yield fees)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout">
+            <strong>Yield accrual</strong>
+            Share price rises as lending interest accrues. No manual claiming for base yield —
+            <code>assets_in_vault</code> increases over time. Bonus token incentives (e.g. MORPHO)
+            are claimed separately via the incentive claim endpoint.
+          </div>
+        </section>
+
+        <section id="prerequisites">
+          <h2>Prerequisites</h2>
+          <ul class="checklist">
+            <li>Privy app with <strong>embedded wallets</strong> configured</li>
+            <li><strong>App ID</strong> (<code>NEXT_PUBLIC_PRIVY_APP_ID</code>) and <strong>app secret</strong> (server only)</li>
+            <li>Node.js server or API route using <code>@privy-io/node</code> (Earn is server-side)</li>
+            <li>Webhook endpoint registered (recommended for production)</li>
+            <li>Gas sponsorship configured (optional — auto-applied to earn actions if enabled)</li>
+          </ul>
+
+          <div class="callout warn">
+            <strong>Never expose app secret in the browser</strong>
+            App secret belongs in server env / secrets manager only. Do not commit to
+            <code>.env.stag</code> / <code>.env.prod</code> if those are client-bundled.
+          </div>
+
+          <h3>Auth layers you'll need</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Credential</th>
+                <th>Purpose</th>
+                <th>Where</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>App secret</td>
+                <td>Authenticate your server to Privy API (Basic Auth)</td>
+                <td>Every server API call</td>
+              </tr>
+              <tr>
+                <td>Authorization key</td>
+                <td>Prove wallet owner approved a specific action (P-256 signature)</td>
+                <td>Wallets with <code>owner_id</code> set</td>
+              </tr>
+              <tr>
+                <td>User JWT</td>
+                <td>User-owned embedded wallet actions</td>
+                <td><code>authorization_context.user_jwts</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="dashboard-setup">
+          <h2>Dashboard setup</h2>
+          <p>
+            Configure Earn from <strong>Privy Dashboard → Wallet infrastructure → Earn</strong>.
+          </p>
+
+          <ol class="steps">
+            <li>
+              <strong>Deploy a fee wrapper</strong>
+              <ul>
+                <li>Select a Morpho vault (e.g. Gauntlet USDC Prime on Base)</li>
+                <li>Set fee percentage of generated yield (up to 50%)</li>
+                <li>Configure an <strong>admin wallet</strong> for fee collection</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Copy the <code>vault_id</code></strong>
+              <p>All deposit and withdraw API calls require this ID.</p>
+            </li>
+            <li>
+              <strong>Verify the vault is live</strong>
+              <pre><code>curl https://api.privy.io/v1/earn/ethereum/vaults/{vault_id} \
+  -H "privy-app-id: &lt;your-app-id&gt;" \
+  -H "Authorization: Basic &lt;base64(app-id:app-secret)&gt;"</code></pre>
+            </li>
+            <li>
+              <strong>Register webhooks</strong> (Configuration → Webhooks)
+              <p>Subscribe to <code>wallet_action.earn_*</code> events.</p>
+            </li>
+          </ol>
+
+          <h3>Admin wallet requirements</h3>
+          <ul>
+            <li>Must be able to <strong>sign onchain transactions</strong> (not exchange / cold storage)</li>
+            <li><strong>Cannot be reassigned</strong> after fee wrapper creation</li>
+            <li>Default Privy-generated admin wallets have <strong>no owner</strong> — secured by app secret alone</li>
+            <li>Production: assign an <strong>authorization key</strong> as owner before going live</li>
+          </ul>
+
+          <div class="callout success">
+            <strong>Expected verify response fields</strong>
+            <code>user_apy</code>, <code>app_apy</code> (basis points), <code>tvl_usd</code>,
+            <code>available_liquidity_usd</code>, <code>vault_address</code>, <code>caip2</code>
+          </div>
+        </section>
+
+        <section id="security">
+          <h2>Security</h2>
+
+          <h3>Generate an authorization key (recommended)</h3>
+          <pre><code>import { generateP256KeyPair, PrivyClient } from "@privy-io/node";
+
+const { privateKey, publicKey } = await generateP256KeyPair();
+
+// Register publicKey in Dashboard → Authorization keys
+// Store privateKey in KMS — Privy never saves it
+
+const wallet = await privy.wallets().create({
+  chain_type: "ethereum",
+  owner: { public_key: publicKey },
+});</code></pre>
+
+          <h3>When authorization signature is required</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Wallet setup</th>
+                <th><code>owner_id</code></th>
+                <th>Required for deposit/withdraw</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>App wallet, no owner</td>
+                <td><code>null</code></td>
+                <td>App secret only</td>
+              </tr>
+              <tr>
+                <td>App wallet + auth key owner</td>
+                <td>set</td>
+                <td>App secret + authorization key signature</td>
+              </tr>
+              <tr>
+                <td>User embedded wallet</td>
+                <td>set (user)</td>
+                <td>App secret + user JWT (or delegated signer key)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="api">
+          <h2>API integration</h2>
+          <p><strong>Base URL:</strong> <code>https://api.privy.io/v1</code></p>
+
+          <h3>Initialize Node SDK</h3>
+          <pre><code>import { PrivyClient } from "@privy-io/node";
+
+const privy = new PrivyClient({
+  appId: process.env.PRIVY_APP_ID!,
+  appSecret: process.env.PRIVY_APP_SECRET!,
+});</code></pre>
+
+          <h3>Endpoints</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>GET</td>
+                <td><code>/earn/ethereum/vaults/{vault_id}</code></td>
+                <td>APY, TVL, liquidity</td>
+              </tr>
+              <tr>
+                <td>GET</td>
+                <td><code>/wallets/{id}/earn/ethereum/vaults?vault_id=</code></td>
+                <td>Wallet position</td>
+              </tr>
+              <tr>
+                <td>POST</td>
+                <td><code>/wallets/{id}/earn/ethereum/deposit</code></td>
+                <td>Deposit USDC</td>
+              </tr>
+              <tr>
+                <td>POST</td>
+                <td><code>/wallets/{id}/earn/ethereum/withdraw</code></td>
+                <td>Withdraw USDC + yield</td>
+              </tr>
+              <tr>
+                <td>POST</td>
+                <td><code>/wallets/{id}/earn/ethereum/incentive/claim</code></td>
+                <td>Claim bonus tokens (chain-level)</td>
+              </tr>
+              <tr>
+                <td>GET</td>
+                <td><code>/wallets/{id}/earn/ethereum/incentive/claim?chain=base</code></td>
+                <td>Preview claimable incentives</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Deposit example (Node SDK)</h3>
+          <pre><code>const action = await privy.wallets().earn().ethereum().deposit(walletId, {
+  vault_id: process.env.PRIVY_EARN_VAULT_ID!,
+  amount: "1000",
+  authorization_context: {
+    // User-owned wallet:
+    user_jwts: [userAccessToken],
+    // OR app-owned wallet with auth key owner:
+    // authorization_private_keys: [serverPrivateKey],
+  },
+});
+
+// action.status: "pending" → poll or use webhook
+// action.share_amount: null until onchain confirmation</code></pre>
+
+          <h3>Deposit example (REST)</h3>
+          <pre><code>curl -X POST "https://api.privy.io/v1/wallets/{wallet_id}/earn/ethereum/deposit" \
+  -H "privy-app-id: $APP_ID" \
+  -H "Authorization: Basic $(echo -n '$APP_ID:$APP_SECRET' | base64)" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "vault_id": "'"$VAULT_ID"'",
+    "amount": "1000"
+  }'</code></pre>
+        </section>
+
+        <section id="flows">
+          <h2>Deposit & withdraw flows</h2>
+
+          <h3>Deposit (onchain steps Privy executes)</h3>
+          <ol>
+            <li><code>USDC.approve(feeWrapper, amount)</code> from user wallet</li>
+            <li><code>feeWrapper.deposit(amount, receiver=userWallet)</code></li>
+            <li>Fee wrapper forwards USDC → Morpho vault via adapter</li>
+            <li>Fee wrapper mints outer shares to user wallet (+ fee shares to admin)</li>
+            <li>Wallet action status: <code>pending</code> → <code>succeeded</code></li>
+          </ol>
+
+          <h3>Withdraw</h3>
+          <ol>
+            <li>Query position → read <code>assets_in_vault</code></li>
+            <li>Check <code>available_liquidity_usd</code> for large withdrawals</li>
+            <li>Call withdraw with <code>amount</code> or <code>raw_amount</code></li>
+            <li>Shares burned → USDC (+ yield) returned to user wallet</li>
+          </ol>
+
+          <pre><code>const action = await privy.wallets().earn().ethereum().withdraw(walletId, {
+  vault_id: process.env.PRIVY_EARN_VAULT_ID!,
+  amount: "1050.25",
+  authorization_context: { user_jwts: [userAccessToken] },
+});</code></pre>
+
+          <h3>Wallet action statuses</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Meaning</th>
+                <th>Retry?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>pending</code></td>
+                <td>Queued / in flight</td>
+                <td>Wait</td>
+              </tr>
+              <tr>
+                <td><code>succeeded</code></td>
+                <td>Confirmed onchain</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><code>rejected</code></td>
+                <td>Failed before broadcast (balance, policy)</td>
+                <td>Safe to retry</td>
+              </tr>
+              <tr>
+                <td><code>failed</code></td>
+                <td>Tx broadcast but reverted</td>
+                <td>Inspect <code>?include=steps</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="positions">
+          <h2>Track positions</h2>
+
+          <pre><code>// GET /v1/wallets/{wallet_id}/earn/ethereum/vaults?vault_id={vault_id}
+{
+  "asset": { "address": "0x833589...", "symbol": "usdc", "decimals": 6 },
+  "total_deposited": "1000000000",
+  "total_withdrawn": "0",
+  "assets_in_vault": "1050000000",
+  "shares_in_vault": "1000000000000000000"
+}</code></pre>
+
+          <h3>Display guide</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Show in UI as</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>assets_in_vault</code></td>
+                <td>Current balance (includes yield)</td>
+              </tr>
+              <tr>
+                <td><code>total_deposited - total_withdrawn</code></td>
+                <td>Net contributions (cost basis)</td>
+              </tr>
+              <tr>
+                <td><code>assets_in_vault - net_contributions</code></td>
+                <td>Earned yield</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <pre><code>earned_yield = assets_in_vault - (total_deposited - total_withdrawn)
+// All values in smallest units — divide by 10^decimals for display</code></pre>
+        </section>
+
+        <section id="webhooks">
+          <h2>Webhooks</h2>
+          <p>
+            Configure at <strong>Dashboard → Configuration → Webhooks</strong>.
+            Production webhooks require the <strong>Enterprise</strong> plan.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>When</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>wallet_action.earn_deposit.created</code></td>
+                <td>Deposit queued</td>
+              </tr>
+              <tr>
+                <td><code>wallet_action.earn_deposit.succeeded</code></td>
+                <td>Deposit confirmed — refresh position</td>
+              </tr>
+              <tr>
+                <td><code>wallet_action.earn_withdraw.succeeded</code></td>
+                <td>Withdrawal confirmed</td>
+              </tr>
+              <tr>
+                <td><code>wallet_action.earn_incentive_claim.succeeded</code></td>
+                <td>Bonus tokens claimed</td>
+              </tr>
+              <tr>
+                <td><code>*.rejected</code></td>
+                <td>Pre-broadcast failure — safe to retry</td>
+              </tr>
+              <tr>
+                <td><code>*.failed</code></td>
+                <td>Onchain revert — inspect action steps</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="policies">
+          <h2>Policies</h2>
+          <p>
+            Restrict earn actions with explicit policy methods. A policy allowing only
+            <code>eth_sendTransaction</code> will <strong>not</strong> permit earn deposits.
+          </p>
+
+          <pre><code>const policy = await privy.policies().create({
+  name: "Approved earn vault",
+  version: "1.0",
+  chain_type: "ethereum",
+  rules: [
+    {
+      name: "Allow deposits up to 1000 USDC",
+      method: "earn_deposit",
+      action: "ALLOW",
+      conditions: [
+        { field_source: "action_request_body", field: "vault_id", operator: "eq", value: VAULT_ID },
+        { field_source: "action_request_body", field: "amount", operator: "lte", value: "1000.0" },
+      ],
+    },
+    {
+      name: "Allow withdrawals from approved vault",
+      method: "earn_withdraw",
+      action: "ALLOW",
+      conditions: [
+        { field_source: "action_request_body", field: "vault_id", operator: "eq", value: VAULT_ID },
+      ],
+    },
+  ],
+});</code></pre>
+        </section>
+
+        <section id="checklist">
+          <h2>Production checklist</h2>
+          <ul class="checklist">
+            <li>Fee wrapper deployed; <code>vault_id</code> stored in server env</li>
+            <li>Vault verified via GET vault details (APY, liquidity sane)</li>
+            <li>Admin wallet secured with authorization key owner</li>
+            <li>App secret in server secrets manager only</li>
+            <li>Authorization key private material in KMS</li>
+            <li>Webhook endpoint live + signature verification</li>
+            <li>Policies applied to user/server wallets</li>
+            <li>UI shows DeFi risk disclaimer</li>
+            <li>Pre-deposit USDC balance check</li>
+            <li>Pre-withdraw liquidity check for large amounts</li>
+            <li>Gas sponsorship tested (if enabled)</li>
+            <li>Pending action UX (poll or webhook-driven refresh)</li>
+          </ul>
+
+          <h3>Suggested env vars (server)</h3>
+          <pre><code>PRIVY_APP_ID=...
+PRIVY_APP_SECRET=...          # server only
+PRIVY_EARN_VAULT_ID=...       # from Dashboard after fee wrapper deploy
+PRIVY_EARN_AUTH_PRIVATE_KEY=... # if using auth key owner</code></pre>
+        </section>
+
+        <section id="troubleshooting">
+          <h2>Troubleshooting</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Issue</th>
+                <th>Likely cause</th>
+                <th>Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Deposit <code>rejected</code></td>
+                <td>Insufficient USDC balance</td>
+                <td>Check wallet token balance before deposit</td>
+              </tr>
+              <tr>
+                <td>Deposit <code>rejected</code></td>
+                <td>Policy violation</td>
+                <td>Ensure <code>earn_deposit</code> rule matches <code>vault_id</code> and amount format</td>
+              </tr>
+              <tr>
+                <td>Missing auth error</td>
+                <td>Wallet has <code>owner_id</code></td>
+                <td>Pass <code>authorization_context</code> (user JWT or auth key)</td>
+              </tr>
+              <tr>
+                <td>Withdraw <code>failed</code></td>
+                <td>Vault liquidity shortage</td>
+                <td>Check <code>available_liquidity_usd</code>; retry smaller amount</td>
+              </tr>
+              <tr>
+                <td><code>share_amount</code> is null</td>
+                <td>Action still pending</td>
+                <td>Wait for <code>succeeded</code> webhook or poll wallet action</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="references">
+          <h2>References</h2>
+          <ul>
+            <li><a href="https://docs.privy.io/wallets/actions/earn/overview">Earn overview</a></li>
+            <li><a href="https://docs.privy.io/wallets/actions/earn/setup">Setting up earn</a></li>
+            <li><a href="https://docs.privy.io/wallets/actions/earn/deposit">Deposit funds</a></li>
+            <li><a href="https://docs.privy.io/wallets/actions/earn/withdraw">Withdraw assets</a></li>
+            <li><a href="https://docs.privy.io/wallets/actions/earn/webhooks">Earn webhooks</a></li>
+            <li><a href="https://docs.privy.io/wallets/actions/earn/policies">Earn policies</a></li>
+            <li><a href="https://docs.privy.io/controls/authorization-context">Authorization context</a></li>
+            <li><a href="https://docs.morpho.org/build/earn/concepts/fee-wrapper">Morpho fee wrapper</a></li>
+            <li><a href="https://api.privy.io/v1/openapi.json">Privy OpenAPI</a> (also in <code>privy-docs/openapi.json</code>)</li>
+          </ul>
+        </section>
+
+        <footer class="footer">
+          Privy Earn Setup Guide — compiled for PayMoji / privy-docs — July 2026.
+          Sources: Privy docs (<a href="https://docs.privy.io">docs.privy.io</a>) and Morpho fee wrapper docs.
+          Append <code>.md</code> to any Privy docs URL for markdown fetch.
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
